@@ -2,7 +2,7 @@
 
 Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Software (U-tad 2026–2027).
 
-*Landing page* desarrollada con **Vite + React 19 (JSX)** y **Tailwind CSS v4** bajo el enfoque *CSS-first*. El proyecto presenta **MTG Grimorio**, una plataforma de construcción de mazos y seguimiento de torneos para *Magic: The Gathering*, implementando un sistema de diseño propio mediante `@theme`, arquitectura *mobile-first* verificada en `360px`, `768px` y `1280px`, modo oscuro persistente y animaciones personalizadas.
+*Landing page* promocional desarrollada con **Vite + React 19 (JSX)** y **Tailwind CSS v4** bajo el enfoque *CSS-first*. El proyecto presenta **MTG Grimorio**, una plataforma de construcción de mazos y seguimiento de torneos para *Magic: The Gathering*, implementando un sistema de diseño propio mediante `@theme`, arquitectura *mobile-first* verificada en `360px`, `768px` y `1280px`, modo oscuro persistente y animaciones personalizadas.
 
 ---
 
@@ -22,11 +22,11 @@ Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Softwar
 
 3. Abrir la aplicación en el navegador (por defecto en `http://localhost:5173/`).
 
-4. Comprobar la adaptación responsiva en las DevTools (`360px`, `768px` y `1280px`), observar la animación de entrada en la sección principal y alternar entre el **Modo Pergamino** (claro) y el **Modo Vacío** (oscuro) desde el interruptor de la barra de navegación.
+4. Comprobar la adaptación responsiva en las DevTools (`360px`, `768px` y `1280px`), alternar entre el **Modo Pergamino** (claro) y el **Modo Vacío** (oscuro) desde la barra superior, y probar el selector de facturación **Mensual / Anual** en la sección de planes.
 
 ---
 
-## Arquitectura Actual del Proyecto (Fases 1, 2 y 3)
+## Arquitectura Actual del Proyecto (Fases 1 a 4)
 
 - **`index.html`:** Configuración del documento en español (`lang="es"`) y carga de las tipografías `Cinzel` (títulos arcanos) e `Inter` (interfaz legible).
 - **`src/index.css`:** Configuración *CSS-first* de Tailwind CSS v4 sin `tailwind.config.js` mediante `@import "tailwindcss";`, `@custom-variant dark (&:where(.dark, .dark *));` y bloque `@theme` con:
@@ -35,9 +35,11 @@ Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Softwar
   - **Tipografías propias:** `--font-grimorio` (`Cinzel`) y `--font-body` (`Inter`).
   - **Animación personalizada (BONUS):** Variable `--animate-summon` vinculada a `@keyframes summon` dentro de `@theme`, generando la utilidad nativa `animate-summon`.
 - **`src/App.jsx`:** Gestión del estado del tema (`isDark`) sincronizado con `localStorage` (`tema-u5`) y la clase `.dark` en `document.documentElement`, junto con el selector flotante inferior izquierdo para alternar hacia las prácticas opcionales (`M1`, `M2`, `M3`) sin interferir con la cabecera principal.
-- **`src/MisionPrincipal5/LandingGrimorio.jsx`:** Contenedor principal de la *landing page* que integra los componentes modulares y aplica los tokens globales de fondo, tipografía y transición de tema.
+- **`src/MisionPrincipal5/LandingGrimorio.jsx`:** Contenedor principal de la *landing page* que orquesta las secciones modulares y aplica los tokens globales de fondo, tipografía y transición de tema.
 - **`src/MisionPrincipal5/components/Navbar.jsx`:** Barra de navegación `sticky` construida con Flexbox, enlaces renderizados declarativamente mediante `.map()`, menú desplegable para móvil (`360px`), barra horizontal desde `md:` (`768px`), contenedor centrado `max-w-7xl` en `xl:` (`1280px`) e interruptor accesible de modo oscuro.
-- **`src/MisionPrincipal5/components/Hero.jsx`:** Sección principal *mobile-first* que escala de 1 columna (`360px`) a una rejilla asimétrica de 12 columnas en escritorio (`xl:grid-cols-12`), con animación de entrada `motion-safe:animate-summon`, botones de acción adaptativos (`flex-col` a `sm:flex-row`), métricas renderizadas con `.map()` y tarjeta de vista previa (*Archivo de Atraxa · Commander*) con los cinco tokens de maná.
+- **`src/MisionPrincipal5/components/Hero.jsx`:** Sección principal *mobile-first* que escala de 1 columna (`360px`) a una rejilla asimétrica de 12 columnas en escritorio (`xl:grid-cols-12`), con animación de entrada `motion-safe:animate-summon`, botones adaptativos (`flex-col` a `sm:flex-row`), métricas renderizadas con `.map()` y tarjeta de vista previa (*Archivo de Atraxa · Commander*) con los cinco tokens de maná.
+- **`src/MisionPrincipal5/components/FeaturesGrid.jsx`:** Rejilla responsive de seis herramientas arcanas (`grid-cols-1` en `360px` → `md:grid-cols-2` en `768px` → `xl:grid-cols-3` en `1280px`) renderizada declarativamente mediante `.map()`.
+- **`src/MisionPrincipal5/components/PlanesTiers.jsx`:** Sección de suscripciones (*Pacto del Aprendiz*, *Pacto Planeswalker* y *Pacto del Archimago*) con selector interactivo de facturación **Mensual / Anual** (`useState`), destaque visual del plan recomendado y distribución en CSS Grid adaptada a tableta (`md:col-span-2` centrado para la tercera tarjeta) y escritorio (`xl:grid-cols-3`).
 
 ---
 
@@ -48,8 +50,8 @@ Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Softwar
   1. *Planificación por fases:* `"Propón primero un plan de 5 fases pequeñas (cada una con un hito visual comprobable y su commit previsto). En cada fase, explícame los conceptos de Tailwind v4 que necesito aplicar antes de escribir código. No escribas ningún archivo ni generes código JSX/CSS todavía."`
   2. *Sistema de diseño y puntos de ruptura:* `"Que la landing sea de un producto real temático de Magic: The Gathering ('MTG Grimorio · Deck Builder & Tournament Tracker'), con tokens temáticos en @theme en lugar de nombres genéricos, revisando explícitamente los tres breakpoints de la rúbrica: 360px (base mobile-first), 768px (md:) y 1280px (xl:)."`
   3. *Hero Section y animación BONUS:* `"Pasamos a la Fase 3 (Hero Section + Animación de entrada con @keyframes registrada en @theme para el BONUS). Explícame cómo registrar @keyframes dentro de @theme en Tailwind CSS v4 y cómo estructurar el Hero mobile-first antes de escribir el código."`
-- **Método de verificación:** Comprobación visual en las DevTools del navegador sobre `360px`, `768px` y `1280px` para descartar desplazamientos horizontales, verificación del menú desplegable móvil, validación de la ejecución de `animate-summon` al recargar la página y comprobación del contraste y persistencia al alternar entre **Modo Pergamino** y **Modo Vacío**.
-- **Código escrito a mano:** Definición completa del bloque `@theme`, `@custom-variant dark` y `@keyframes summon` en `src/index.css`; enlace de fuentes en `index.html`; orquestación de estado y persistencia del tema en `src/App.jsx`; y maquetación de `LandingGrimorio.jsx`, `Navbar.jsx` y `Hero.jsx` con `.map()`.
+- **Método de verificación:** Comprobación visual en las DevTools del navegador sobre `360px`, `768px` y `1280px` para descartar desplazamientos horizontales, validación del menú desplegable móvil, ejecución de `animate-summon` al recargar, prueba del selector de tarifas Mensual/Anual y verificación del contraste WCAG AA y persistencia al alternar entre **Modo Pergamino** y **Modo Vacío**.
+- **Código escrito a mano:** Definición completa del bloque `@theme`, `@custom-variant dark` y `@keyframes summon` en `src/index.css`; enlace de fuentes en `index.html`; orquestación de estado y persistencia del tema en `src/App.jsx`; y maquetación de `LandingGrimorio.jsx`, `Navbar.jsx`, `Hero.jsx`, `FeaturesGrid.jsx` y `PlanesTiers.jsx` con `.map()`.
 
 ---
 
@@ -67,11 +69,11 @@ Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Softwar
 - **Por qué:** Permite alternar voluntariamente entre la estética de lectura (*Pergamino*) y la estética nocturna (*Vacío*) desde el botón del *Navbar*, conservando la preferencia tras recargar la página.
 - **Alternativa descartada:** Depender únicamente de la preferencia automática del sistema operativo (`media`), lo que impediría ofrecer un interruptor manual funcional en la interfaz.
 
-### 3. Cabecera `sticky` con Flexbox y menú móvil adaptativo frente a `position: fixed`
+### 3. Separación estricta entre Flexbox y CSS Grid con cálculo derivado de precios frente a contenedores rígidos
 
-- **Decisión:** Estructurar `Navbar.jsx` con `sticky top-0 z-50 w-full`, `backdrop-blur-md`, Flexbox (`flex items-center justify-between`) y un menú desplegable controlado por estado (`menuAbierto`) debajo del umbral `md:` (`768px`), ocultando la etiqueta textual del botón de tema por debajo de `sm:`.
-- **Por qué:** Evita que la barra superior solape el contenido inicial sin reservar espacio en el flujo del documento y garantiza que en pantallas estrechas (`360px`) todos los controles quepan en una sola fila sin provocar desplazamiento horizontal.
-- **Alternativa descartada:** Emplear `position: fixed` o mantener los cuatro enlaces de navegación visibles en línea desde `360px`, lo que desbordaría el ancho móvil.
+- **Decisión:** Reservar Flexbox (`flex`, `justify-between`, `items-center`) para alineaciones unidimensionales en la barra de navegación `sticky` y cabeceras internas de tarjeta, y emplear CSS Grid (`grid-cols-1`, `md:grid-cols-2`, `xl:grid-cols-3`) en `FeaturesGrid.jsx` y `PlanesTiers.jsx` —centrando la tercera tarjeta en tableta con `md:col-span-2 md:max-w-md`— junto con un único estado booleano `esAnual` que deriva el precio mostrado en cada plan.
+- **Por qué:** Evita desbordamientos horizontales en `360px`, impide que una tarjeta quede huérfana a la izquierda en `768px` y elimina estados redundantes al calcular la tarifa directamente durante el renderizado.
+- **Alternativa descartada:** Maquetar las rejillas mediante `flex-wrap` con anchos porcentuales manuales o duplicar arrays de planes distintos para pago mensual y anual.
 
 ### 4. Registro de `@keyframes summon` dentro de `@theme` con `motion-safe:` frente a CSS externo (Bonus)
 
