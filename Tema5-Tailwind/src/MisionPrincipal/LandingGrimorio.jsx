@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import FeaturesGrid from './components/FeaturesGrid';
 import PlanesTiers from './components/PlanesTiers';
+import Footer from './components/Footer';
 
 export default function LandingGrimorio({ isDark, onToggleDark }) {
   return (
@@ -13,6 +14,8 @@ export default function LandingGrimorio({ isDark, onToggleDark }) {
         <FeaturesGrid />
         <PlanesTiers />
       </main>
+
+      <Footer />
     </div>
   );
 }
