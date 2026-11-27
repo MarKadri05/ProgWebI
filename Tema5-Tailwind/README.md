@@ -2,7 +2,7 @@
 
 Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Software (U-tad 2026–2027).
 
-*Landing page* promocional y funcional desarrollada con **Vite + React 19 (JSX)** y **Tailwind CSS v4** bajo el enfoque *CSS-first*. El proyecto presenta **MTG Grimorio**, una plataforma de construcción de mazos y seguimiento de torneos para *Magic: The Gathering*, implementando un sistema de diseño propio mediante `@theme`, arquitectura *mobile-first* verificada en `360px`, `768px` y `1280px`, modo oscuro persistente y animaciones personalizadas.
+*Landing page* desarrollada con **Vite + React 19 (JSX)** y **Tailwind CSS v4** bajo el enfoque *CSS-first*. El proyecto presenta **MTG Grimorio**, una plataforma de construcción de mazos y seguimiento de torneos para *Magic: The Gathering*, implementando un sistema de diseño propio mediante `@theme`, arquitectura *mobile-first* verificada en `360px`, `768px` y `1280px`, y modo oscuro persistente.
 
 ---
 
@@ -26,21 +26,22 @@ Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Softwar
 
 ---
 
-## Arquitectura y Sistema de Diseño (Tailwind CSS v4)
+## Arquitectura Actual del Proyecto (Fases 1 y 2)
 
-- **`index.html`:** Carga de las tipografías Cinzel (títulos arcanos) e Inter (lectura de interfaz).
-- **`src/index.css`:** Configuración *CSS-first* sin `tailwind.config.js` mediante `@import "tailwindcss";`, variante personalizada `@custom-variant dark (&:where(.dark, .dark *));` y bloque `@theme` con:
-  - **Paleta Arcane Dualism:** `--color-grimorio-parchment`, `--color-grimorio-vellum`, `--color-grimorio-void`, `--color-grimorio-obsidian`, `--color-grimorio-ink`, `--color-grimorio-ivory`, `--color-grimorio-gold` y `--color-grimorio-bronze`.
+- **`index.html`:** Configuración del documento en español (`lang="es"`) y carga de las tipografías Cinzel (títulos arcanos) e Inter (interfaz legible).
+- **`src/index.css`:** Configuración *CSS-first* de Tailwind CSS v4 sin `tailwind.config.js` mediante `@import "tailwindcss";`, `@custom-variant dark (&:where(.dark, .dark *));` y bloque `@theme` con:
+  - **Paleta Arcane Dualism:** `--color-grimorio-parchment`, `--color-grimorio-vellum`, `--color-grimorio-void`, `--color-grimorio-obsidian`, `--color-grimorio-ink`, `--color-grimorio-ash`, `--color-grimorio-ivory`, `--color-grimorio-mist`, `--color-grimorio-gold` y `--color-grimorio-bronze`.
   - **Tokens de maná:** `--color-mana-white`, `--color-mana-blue`, `--color-mana-black`, `--color-mana-red` y `--color-mana-green`.
-  - **Tipografía y animación:** `--font-grimorio`, `--font-body` y utilidad de animación de entrada registrada con `@keyframes` dentro de `@theme`.
-- **`src/App.jsx`:** Orquestación del estado del tema (`localStorage` + sincronización de `.dark` en `<html>`) y renderizado condicional entre la entrega principal (`MisionPrincipal5`) y las prácticas opcionales de la unidad.
-- **`src/MisionPrincipal5/`:** Componentes modulares de la landing page (Navbar con Flexbox, Hero con animación de invocación, rejilla de características y planes con Grid y `.map()`, y Footer).
+  - **Tipografías propias:** `--font-grimorio` (Cinzel) y `--font-body` (Inter).
+- **`src/App.jsx`:** Gestión del estado del tema (`isDark`) sincronizado con `localStorage` (`tema-u5`) y la clase `.dark` en `document.documentElement`, junto con el selector flotante inferior para alternar hacia las prácticas opcionales sin interferir con la cabecera principal.
+- **`src/MisionPrincipal5/LandingGrimorio.jsx`:** Contenedor principal de la landing page con aplicación global de los tokens de fondo, tipografía y transición de tema.
+- **`src/MisionPrincipal5/components/Navbar.jsx`:** Barra de navegación `sticky` construida con Flexbox, enlaces renderizados declarativamente mediante `.map()`, menú desplegable para móvil (360px), barra horizontal desde `md:` (768px), contenedor centrado `max-w-7xl` en `xl:` (1280px) e interruptor accesible de modo oscuro.
 
 ---
 
 ## Uso de IA
 
-**Herramienta utilizada:** Gemini CLI integrado en VS Code como pareja de programación (*pair programmer*) siguiendo un plan incremental de 5 fases, manteniendo la regla de escritura manual de todo el código JSX y CSS.
+**Herramienta utilizada:** Gemini CLI integrado en VS Code como pareja de programación (*pair programmer*) siguiendo un plan incremental por fases, manteniendo la escritura manual de todo el código JSX y CSS.
 
 ### Prompts reales relevantes
 
@@ -49,11 +50,11 @@ Misión M5 · Programación Web I (Cliente) — Grado en Ingeniería del Softwar
 
 ### Método de verificación
 
-Comprobación visual en las DevTools del navegador sobre los tres anchos objetivo (360px, 768px y 1280px) para descartar desbordamientos horizontales, verificación del ratio de contraste WCAG AA en modo claro y modo oscuro, e inspección de las utilidades generadas por Tailwind v4 a partir del bloque `@theme`.
+Comprobación visual en las DevTools del navegador sobre 360px, 768px y 1280px para descartar desplazamientos horizontales, validación del menú desplegable móvil y verificación del contraste y persistencia al recargar tras cambiar entre Modo Pergamino y Modo Vacío.
 
 ### Código escrito a mano
 
-Definición completa del bloque `@theme`, los `@keyframes` y `@custom-variant dark` en `src/index.css`; enlace de tipografías en `index.html`; lógica de persistencia del tema en `src/App.jsx`; y maquetación íntegra de los componentes JSX de la landing page con renderizado declarativo mediante `.map()`.
+Definición completa del bloque `@theme` y `@custom-variant dark` en `src/index.css`; enlace de fuentes en `index.html`; orquestación de estado y persistencia del tema en `src/App.jsx`; y maquetación de `LandingGrimorio.jsx` y `Navbar.jsx` con `.map()`.
 
 ---
 
@@ -61,24 +62,37 @@ Definición completa del bloque `@theme`, los `@keyframes` y `@custom-variant da
 
 ### 1. Tokens semánticos en `@theme` con variantes de contraste diferenciadas frente a valores arbitrarios (`[#hex]`)
 
-- **Decisión:** Definir variables semánticas (`--color-grimorio-parchment`, `--color-grimorio-void`, `--color-grimorio-gold`, `--color-grimorio-bronze`) dentro de `@theme` en `src/index.css`, empleando bronce oscuro (`#8a6914`) para acentos tipográficos sobre fondo claro y dorado (`#d4af37`) sobre fondo oscuro.
-- **Por qué:** Garantiza la legibilidad y el cumplimiento del contraste mínimo WCAG AA (4.5:1) en ambos temas, centraliza la identidad visual en una única fuente de verdad CSS y permite que Tailwind v4 genere utilidades nativas (`bg-grimorio-*`, `text-grimorio-*`, `border-grimorio-*`) sin archivos de configuración JavaScript.
-- **Alternativa descartada:** Utilizar valores arbitrarios repetidos en el JSX (`text-[#d4af37]`) o el antiguo `tailwind.config.js`, lo cual rompería el paradigma *CSS-first* de Tailwind v4 y generaría bajo contraste del dorado sobre fondo claro.
+- **Decisión:** Definir variables semánticas (`--color-grimorio-parchment`, `--color-grimorio-void`, `--color-grimorio-gold`, `--color-grimorio-bronze`) dentro de `@theme` en `src/index.css`, utilizando bronce oscuro (`#8a6914`) para acentos tipográficos sobre fondo claro y dorado (`#d4af37`) sobre fondo oscuro.
+- **Por qué:** Garantiza la legibilidad y el cumplimiento del contraste mínimo WCAG AA (4.5:1) en ambos temas, centraliza la identidad visual en CSS y permite que Tailwind v4 genere utilidades nativas (`bg-grimorio-*`, `text-grimorio-*`, `border-grimorio-*`) sin archivos de configuración JavaScript.
+- **Alternativa descartada:** Utilizar valores arbitrarios repetidos en el JSX (`text-[#d4af37]`) o el antiguo `tailwind.config.js`, lo que rompería el enfoque *CSS-first* de Tailwind v4 y provocaría bajo contraste del dorado sobre fondo pergamino.
 
 ### 2. Modo oscuro manual mediante `@custom-variant dark` y `localStorage` frente a `prefers-color-scheme`
 
-- **Decisión:** Registrar `@custom-variant dark (&:where(.dark, .dark *));` en CSS y controlar la presencia de la clase `.dark` en `document.documentElement` mediante estado en React sincronizado con `localStorage`.
-- **Por qué:** Permite al usuario alternar voluntariamente entre la estética de lectura (Pergamino) y la estética nocturna (Vacío) desde el botón de la barra de navegación, manteniendo su elección persistente tras recargar la página.
-- **Alternativa descartada:** Depender exclusivamente de la detección automática del sistema operativo (media), lo que impediría ofrecer un selector interactivo funcional en la interfaz.
+- **Decisión:** Registrar `@custom-variant dark (&:where(.dark, .dark *));` en CSS y controlar la clase `.dark` en `document.documentElement` mediante estado en React sincronizado con `localStorage`.
+- **Por qué:** Permite al usuario alternar voluntariamente entre la estética de lectura (Pergamino) y la estética nocturna (Vacío) desde el botón del Navbar, conservando la preferencia tras recargar la página.
+- **Alternativa descartada:** Depender únicamente de la preferencia automática del sistema operativo (media), lo que impediría ofrecer un interruptor manual funcional en la interfaz.
 
-### 3. Criterio de separación entre Flexbox y Grid con enfoque mobile-first frente a anchos rígidos
+### 3. Cabecera `sticky` con Flexbox y menú móvil adaptativo frente a `position: fixed` o enlaces siempre visibles
 
-- **Decisión:** Utilizar Flexbox (`flex`, `justify-between`, `items-center`) para alineaciones unidimensionales en la cabecera y controles interactivos, y CSS Grid (`grid-cols-1`, `md:grid-cols-2`, `xl:grid-cols-3`) para la distribución bidimensional de las tarjetas de características y planes, diseñando la base sin prefijos para 360px.
-- **Por qué:** Evita desplazamientos horizontales en dispositivos móviles estrechos (360px) y escala de forma predecible hacia tableta (768px) y escritorio (1280px) sin recurrir a posicionamientos absolutos ni medidas fijas en píxeles.
-- **Alternativa descartada:** Maquetar las rejillas mediante contenedores `flex-wrap` con porcentajes calculados manualmente o fijar anchos estáticos que provocan cortes en pantallas pequeñas.
+- **Decisión:** Estructurar `Navbar.jsx` con `sticky top-0 z-50 w-full`, `backdrop-blur-md`, Flexbox (`flex items-center justify-between`) y un menú desplegable controlado por estado (`menuAbierto`) debajo del umbral `md:` (768px), ocultando la etiqueta textual del botón de tema por debajo de `sm:`.
+- **Por qué:** Evita que la barra superior solape el contenido inicial sin reservar espacio en el flujo del documento y garantiza que en pantallas estrechas (360px) todos los controles quepan en una sola fila sin provocar scroll horizontal.
+- **Alternativa descartada:** Emplear `position: fixed` o mantener los cuatro enlaces de navegación visibles en línea desde 360px, lo que desbordaría el ancho móvil.
 
-### 4. Registro de `@keyframes` dentro de `@theme` frente a hojas de estilo externas aisladas
+---
 
-- **Decisión:** Declarar la animación de entrada con `@keyframes` asociada a una variable `--animate-*` dentro del propio bloque `@theme` de Tailwind v4.
-- **Por qué:** Expone la animación como una utilidad estándar (`animate-*`) compatible con variantes de estado, puntos de ruptura y preferencias de accesibilidad (`motion-safe:`), manteniendo todo el sistema de diseño cohesionado.
-- **Alternativa descartada:** Definir clases de animación sueltas fuera del sistema de utilidades de Tailwind o incorporar librerías externas de animación innecesarias.
+# Bitácora de Decisiones Técnicas · Misión 5 (MTG Grimorio)
+
+## Fase 1: El Design System del Planeswalker (`@theme` y Tipografías)
+
+- **Configuración *CSS-first* (`src/index.css`):** Uso de `@import "tailwindcss";` y `@theme` sin `tailwind.config.js`, conservando los tokens previos de Aurora UI (`--color-aurora-*`) y añadiendo el espacio de nombres `--color-grimorio-*`, `--color-mana-*`, `--font-grimorio` y `--font-body`.
+- **Contraste WCAG AA dual:** Separación entre `--color-grimorio-bronze` (`#8a6914`) para acentos de texto sobre `--color-grimorio-parchment` (`#f4f1ea`) y `--color-grimorio-gold` (`#d4af37`) sobre `--color-grimorio-void` (`#0d0d0f`).
+- **Aislamiento de selector de opcionales (`src/App.jsx`):** Reubicación del selector de prácticas opcionales (`M1`, `M2`, `M3`) a una barra flotante inferior izquierda (`fixed bottom-4 left-4 z-50`) cuando `misionActiva === 'm5'`, liberando la cabecera superior para la *landing page*.
+
+## Fase 2: Navegación con Flexbox y Modo Oscuro (`Navbar.jsx`)
+
+- **Posicionamiento `sticky` vs. `fixed`:** Se opta por `sticky top-0 z-50` con `backdrop-blur-md` para mantener la barra accesible durante el desplazamiento sin extraerla del flujo normal del documento ni solapar el inicio del contenido.
+- **Adaptación a `360px`, `768px` (`md:`) y `1280px` (`xl:`):**
+  - **Base (`360px`):** Marca a la izquierda, botón de tema compacto (solo icono por debajo de `sm:`) y botón hamburguesa (`md:hidden`) que despliega `ENLACES_NAVEGACION` en columna.
+  - **Tablet (`768px` / `md:`):** Ocultación del botón hamburguesa y despliegue horizontal de enlaces (`hidden md:flex`).
+  - **Escritorio (`1280px` / `xl:`):** Contenedor centrado mediante `max-w-7xl mx-auto` con espaciado lateral ampliado (`xl:px-12`).
+- **Renderizado declarativo:** Uso de un único array `ENLACES_NAVEGACION` iterado con `.map()` tanto en la vista de escritorio como en el panel móvil, evitando duplicación de marcado y cumpliendo la prohibición de bucles imperativos.
