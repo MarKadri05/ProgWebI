@@ -1,5 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import FeaturesGrid from './components/FeaturesGrid';
+import PlanesTiers from './components/PlanesTiers';
 
 export default function LandingGrimorio({ isDark, onToggleDark }) {
   return (
@@ -8,6 +10,8 @@ export default function LandingGrimorio({ isDark, onToggleDark }) {
 
       <main>
         <Hero />
+        <FeaturesGrid />
+        <PlanesTiers />
       </main>
     </div>
   );
