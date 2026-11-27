@@ -40,4 +40,18 @@
   /* Tipografías del Grimorio (generan font-grimorio y font-body) */
   --font-grimorio: "Cinzel", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
+
+  /* BONUS: Animación de entrada registrada en @theme (genera animate-summon) */
+  --animate-summon: summon 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes summon {
+    0% {
+      opacity: 0;
+      transform: translateY(1.25rem) scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
 }
