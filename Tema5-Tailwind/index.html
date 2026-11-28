@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MTG Grimorio · Deck Builder & Tournament Tracker</title>
+    <script>
+      (function () {
+        const guardado = localStorage.getItem('tema-u5');
+        const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const esOscuro = guardado ? guardado === 'dark' : prefiereOscuro;
+        document.documentElement.classList.toggle('dark', esOscuro);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

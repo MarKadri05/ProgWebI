@@ -10,9 +10,11 @@ export default function App() {
   // ALTERNATIVA DESCARTADA: Crear un segundo proyecto con otro node_modules o usar React Router para vistas internas.
   const [misionActiva, setMisionActiva] = useState('m5');
 
-  // Restaura el tema guardado en localStorage al cargar
+  // Restaura el tema guardado en localStorage o usa la preferencia del sistema
   const [isDark, setIsDark] = useState(() => {
-    return localStorage.getItem('tema-u5') === 'dark';
+    const guardado = localStorage.getItem('tema-u5');
+    if (guardado) return guardado === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
   // Sincroniza la clase 'dark' en <html> y guarda la preferencia
