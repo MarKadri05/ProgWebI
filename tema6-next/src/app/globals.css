@@ -1,26 +1,19 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Paleta Arcane Dualism · MTG Grimorio */
+  --color-grimorio-void: #0d0d0f;
+  --color-grimorio-obsidian: #16161a;
+  --color-grimorio-slate: #232329;
+  --color-grimorio-ivory: #f1e8d9;
+  --color-grimorio-mist: #b8b0a2;
+  --color-grimorio-gold: #d4af37;
+  --color-grimorio-bronze: #8a6914;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Tokens de Maná oficiales de Magic */
+  --color-mana-white: #f8e7b9;
+  --color-mana-blue: #0e68ab;
+  --color-mana-black: #2b252c;
+  --color-mana-red: #d3202a;
+  --color-mana-green: #00733e;
 }
