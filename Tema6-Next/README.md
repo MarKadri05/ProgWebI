@@ -2,7 +2,7 @@
 
 **Misión M6 · Framework Next.js** y **U7 · Testing** — *Programación Web I (Cliente)* · Grado en Ingeniería del Software (U-tad 2026–2027).
 
-Aplicación web *full-stack* desarrollada con **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** y **Zod**, respaldada por una suite de pruebas automatizadas con **Vitest** y **React Testing Library**. El proyecto evoluciona el universo de *Magic: The Gathering* (*MTG Grimorio*) hacia una arquitectura híbrida servidor-cliente con *Route Handlers* propio (`/api/cards` y `/api/cards/[slug]`), renderizado en servidor mediante *React Server Components*, rutas dinámicas (`/grimorio/[slug]`) y manejo explícito de errores (`notFound()`, `not-found.tsx` y `error.tsx`).
+Aplicación web *full-stack* desarrollada con **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** y **Zod**, respaldada por una suite de pruebas automatizadas con **Vitest** y **React Testing Library**. El proyecto evoluciona el universo de *Magic: The Gathering* (*MTG Grimorio*) hacia una arquitectura híbrida servidor-cliente con *Route Handlers* propios (`/api/cards` y `/api/cards/[slug]`), renderizado en servidor mediante *React Server Components*, rutas dinámicas (`/grimorio/[slug]`) y manejo explícito de errores (`notFound()`, `not-found.tsx` y `error.tsx`).
 
 - **URL de producción (Vercel):** *(Pendiente de despliegue en Fase 6)*
 
@@ -12,27 +12,24 @@ Aplicación web *full-stack* desarrollada con **Next.js 16 (App Router)**, **Typ
 
 1. Acceder al directorio del proyecto e instalar las dependencias:
 
-   
-```bash
-cd tema6-next
-npm install   
-```
+   ```bash
+   cd tema6-next
+   npm install
+   ```
 
 2. Iniciar el servidor de desarrollo local con Turbopack:
 
-   
-```bash
-npm run dev
-```
+   ```bash
+   npm run dev
+   ```
 
 3. Abrir la aplicación en `http://localhost:3000` (el endpoint JSON de la API interna responde en `http://localhost:3000/api/cards`).
 
 4. Ejecutar la suite de pruebas automatizadas de Vitest en modo de ejecución única:
 
-   
-```bash
-npm run test:run   
-```
+   ```bash
+   npm run test:run
+   ```
 
 ---
 
@@ -109,7 +106,7 @@ npm run test:run
 - **Decisión:** Ejecutar la llamada `fetch` al *Route Handler* `/api/cards` directamente en el *Server Component* `src/app/grimorio/page.tsx` (construyendo el origen dinámicamente con `headers()` y usando `cache: 'no-store'`), delegando los estados de espera y fallo a `loading.tsx` y `error.tsx`.
 - **Alternativa descartada:** Marcar `page.tsx` con `'use client'` para descargar las cartas desde el navegador mediante `useEffect` y estados locales `isLoading` y `error`.
 - **Justificación:** Realizar el *fetch* en el servidor elimina peticiones en cascada (*waterfalls*) en el cliente, entrega el HTML con las cartas ya renderizadas desde la primera carga y mantiene la página del catálogo libre de `'use client'`, que queda limitado a `error.tsx` (donde React lo exige para capturar excepciones y permitir reintentos mediante `reset()`) y a los componentes interactivos hoja descritos en la autopsia 6.
-- **Contrapartida asumida:** Consumir el propio *Route Handler* desde un *Server Component* implica una petición HTTP al mismo servidor que la documentación de Next.js desaconseja para datos internos, cuya alternativa es invocar directamente `getAllCards()` desde `cardsStore.ts`. Se mantiene el `fetch` para que el catálogo consuma exactamente el mismo contrato HTTP (filtros `?color=` y `?q=` incluidos) que cualquier cliente externo, a costa de ese salto de red adicional.
+- **Contrapartida asumida:** Consumir el propio *Route Handler* desde un *Server Component* implica una petición HTTP al mismo servidor que la documentación de Next.js desaconseja para datos internos, cuya alternativa es invocar directamente `getAllCards()` desde `cardsStore.ts`. Se mantiene el `fetch` para que el catálogo consuma exactamente el mismo contrato HTTP (filtros `?color=` y `?q=` incluidos) que cualquier cliente externo, a costa de ese salto de red adicional. Lo mismo aplica a la ruta dinámica `/grimorio/[slug]` respecto a `/api/cards/[slug]`.
 
 ### 6. Frontera `'use client'` aislada en componentes hoja y revalidación con `router.refresh()`
 

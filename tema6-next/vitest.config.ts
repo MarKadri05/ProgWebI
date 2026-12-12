@@ -13,6 +13,7 @@ export default defineConfig({
     globals: true,
   },
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
