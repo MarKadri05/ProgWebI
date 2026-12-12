@@ -16,4 +16,8 @@
   --color-mana-black: #2b252c;
   --color-mana-red: #d3202a;
   --color-mana-green: #00733e;
+
+  /* Tipografías conectadas a next/font/google */
+  --font-grimorio: var(--font-cinzel), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 }
